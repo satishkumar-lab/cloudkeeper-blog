@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azure Reservations vs. Savings Plans | CloudKeeper</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=metropolis@300,400,500,600,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Inter:wght@400&family=Roboto+Condensed:ital,wght@0,300;0,400;1,300;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css?v=ai17">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="promo" id="promo">
+      <div class="promo-details">
+        <div class="promo-live">
+          <img src="assets/ck-nav/mission-logo.svg" alt="Mission Possible">
+          <p>is Live</p>
+          <span class="live-dot" aria-hidden="true"></span>
+        </div>
+        <p class="promo-copy">Find your cloud savings in <strong>under 5 minutes</strong></p>
+        <span class="promo-rule" aria-hidden="true"></span>
+        <p class="promo-reward"><span aria-hidden="true">🎁 </span>Get a <strong>$100</strong> reward on signup</p>
+        <a class="promo-cta" href="https://hubs.ly/Q04h4kYN0" target="_blank" rel="noopener">
+          Launch the Mission
+          <img src="assets/ck-nav/launch-arrow.svg" alt="">
+        </a>
+      </div>
+      <button class="promo-close" type="button" aria-label="Dismiss announcement"></button>
+    </div>
+    <div class="nav" id="primary-nav">
+      <a class="brand" href="#top" aria-label="CloudKeeper home">
+        <img src="assets/ck-nav/ck-logo-desktop.svg" alt="CloudKeeper" width="185" height="40">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-cluster">Menu</button>
+      <div class="nav-cluster" id="nav-cluster">
+        <nav class="menu" id="primary-menu" aria-label="Primary">
+          <a href="#top">Why Us?</a>
+          <button type="button" data-menu="solutions" aria-expanded="false" aria-haspopup="true">Solutions <svg class="chev" viewBox="0 0 8 4.57924" aria-hidden="true"><path d="M4.01617 3.20769L7.02994 0.189808C7.08265 0.136781 7.14533 0.0946995 7.21437 0.0659842C7.2834 0.0372688 7.35744 0.0224859 7.43221 0.0224859C7.50698 0.0224859 7.58101 0.0372688 7.65005 0.0659842C7.71908 0.0946995 7.78176 0.136781 7.83448 0.189808C7.94053 0.297247 8 0.442139 8 0.593107C8 0.744074 7.94053 0.888965 7.83448 0.996405L4.42015 4.41347C4.31651 4.51672 4.17705 4.57605 4.03078 4.57911C3.88452 4.58218 3.7427 4.52875 3.63482 4.42993L0.196487 1.00052C0.137486 0.949341 0.089634 0.88658 0.0559004 0.816134C0.0221669 0.745689 0.00327181 0.669062 0.00038851 0.591009C-0.00249479 0.512956 0.0106951 0.435144 0.0391392 0.362401C0.0675833 0.289659 0.110675 0.223538 0.165739 0.168144C0.220803 0.11275 0.286665 0.0692654 0.359236 0.0403876C0.431808 0.0115097 0.50954 -0.00214422 0.587608 0.000273048C0.665677 0.00269032 0.742416 0.0211268 0.813061 0.0544391C0.883707 0.0877515 0.946752 0.135229 0.998284 0.193923L4.01617 3.20769Z" fill="currentColor"/></svg></button>
+          <button type="button" data-menu="platforms" aria-expanded="false" aria-haspopup="true">Platform <svg class="chev" viewBox="0 0 8 4.57924" aria-hidden="true"><path d="M4.01617 3.20769L7.02994 0.189808C7.08265 0.136781 7.14533 0.0946995 7.21437 0.0659842C7.2834 0.0372688 7.35744 0.0224859 7.43221 0.0224859C7.50698 0.0224859 7.58101 0.0372688 7.65005 0.0659842C7.71908 0.0946995 7.78176 0.136781 7.83448 0.189808C7.94053 0.297247 8 0.442139 8 0.593107C8 0.744074 7.94053 0.888965 7.83448 0.996405L4.42015 4.41347C4.31651 4.51672 4.17705 4.57605 4.03078 4.57911C3.88452 4.58218 3.7427 4.52875 3.63482 4.42993L0.196487 1.00052C0.137486 0.949341 0.089634 0.88658 0.0559004 0.816134C0.0221669 0.745689 0.00327181 0.669062 0.00038851 0.591009C-0.00249479 0.512956 0.0106951 0.435144 0.0391392 0.362401C0.0675833 0.289659 0.110675 0.223538 0.165739 0.168144C0.220803 0.11275 0.286665 0.0692654 0.359236 0.0403876C0.431808 0.0115097 0.50954 -0.00214422 0.587608 0.000273048C0.665677 0.00269032 0.742416 0.0211268 0.813061 0.0544391C0.883707 0.0877515 0.946752 0.135229 0.998284 0.193923L4.01617 3.20769Z" fill="currentColor"/></svg></button>
+          <button type="button" data-menu="capabilities" aria-expanded="false" aria-haspopup="true">Capabilities <svg class="chev" viewBox="0 0 8 4.57924" aria-hidden="true"><path d="M4.01617 3.20769L7.02994 0.189808C7.08265 0.136781 7.14533 0.0946995 7.21437 0.0659842C7.2834 0.0372688 7.35744 0.0224859 7.43221 0.0224859C7.50698 0.0224859 7.58101 0.0372688 7.65005 0.0659842C7.71908 0.0946995 7.78176 0.136781 7.83448 0.189808C7.94053 0.297247 8 0.442139 8 0.593107C8 0.744074 7.94053 0.888965 7.83448 0.996405L4.42015 4.41347C4.31651 4.51672 4.17705 4.57605 4.03078 4.57911C3.88452 4.58218 3.7427 4.52875 3.63482 4.42993L0.196487 1.00052C0.137486 0.949341 0.089634 0.88658 0.0559004 0.816134C0.0221669 0.745689 0.00327181 0.669062 0.00038851 0.591009C-0.00249479 0.512956 0.0106951 0.435144 0.0391392 0.362401C0.0675833 0.289659 0.110675 0.223538 0.165739 0.168144C0.220803 0.11275 0.286665 0.0692654 0.359236 0.0403876C0.431808 0.0115097 0.50954 -0.00214422 0.587608 0.000273048C0.665677 0.00269032 0.742416 0.0211268 0.813061 0.0544391C0.883707 0.0877515 0.946752 0.135229 0.998284 0.193923L4.01617 3.20769Z" fill="currentColor"/></svg></button>
+          <button type="button" class="is-current" data-menu="insights" aria-expanded="false" aria-haspopup="true" aria-current="page">Insights <svg class="chev" viewBox="0 0 8 4.57924" aria-hidden="true"><path d="M4.01617 3.20769L7.02994 0.189808C7.08265 0.136781 7.14533 0.0946995 7.21437 0.0659842C7.2834 0.0372688 7.35744 0.0224859 7.43221 0.0224859C7.50698 0.0224859 7.58101 0.0372688 7.65005 0.0659842C7.71908 0.0946995 7.78176 0.136781 7.83448 0.189808C7.94053 0.297247 8 0.442139 8 0.593107C8 0.744074 7.94053 0.888965 7.83448 0.996405L4.42015 4.41347C4.31651 4.51672 4.17705 4.57605 4.03078 4.57911C3.88452 4.58218 3.7427 4.52875 3.63482 4.42993L0.196487 1.00052C0.137486 0.949341 0.089634 0.88658 0.0559004 0.816134C0.0221669 0.745689 0.00327181 0.669062 0.00038851 0.591009C-0.00249479 0.512956 0.0106951 0.435144 0.0391392 0.362401C0.0675833 0.289659 0.110675 0.223538 0.165739 0.168144C0.220803 0.11275 0.286665 0.0692654 0.359236 0.0403876C0.431808 0.0115097 0.50954 -0.00214422 0.587608 0.000273048C0.665677 0.00269032 0.742416 0.0211268 0.813061 0.0544391C0.883707 0.0877515 0.946752 0.135229 0.998284 0.193923L4.01617 3.20769Z" fill="currentColor"/></svg></button>
+          <a href="#stories">Success Stories</a>
+          <a href="#pricing">Pricing</a>
+          <button type="button" data-menu="company" aria-expanded="false" aria-haspopup="true">Company <svg class="chev" viewBox="0 0 8 4.57924" aria-hidden="true"><path d="M4.01617 3.20769L7.02994 0.189808C7.08265 0.136781 7.14533 0.0946995 7.21437 0.0659842C7.2834 0.0372688 7.35744 0.0224859 7.43221 0.0224859C7.50698 0.0224859 7.58101 0.0372688 7.65005 0.0659842C7.71908 0.0946995 7.78176 0.136781 7.83448 0.189808C7.94053 0.297247 8 0.442139 8 0.593107C8 0.744074 7.94053 0.888965 7.83448 0.996405L4.42015 4.41347C4.31651 4.51672 4.17705 4.57605 4.03078 4.57911C3.88452 4.58218 3.7427 4.52875 3.63482 4.42993L0.196487 1.00052C0.137486 0.949341 0.089634 0.88658 0.0559004 0.816134C0.0221669 0.745689 0.00327181 0.669062 0.00038851 0.591009C-0.00249479 0.512956 0.0106951 0.435144 0.0391392 0.362401C0.0675833 0.289659 0.110675 0.223538 0.165739 0.168144C0.220803 0.11275 0.286665 0.0692654 0.359236 0.0403876C0.431808 0.0115097 0.50954 -0.00214422 0.587608 0.000273048C0.665677 0.00269032 0.742416 0.0211268 0.813061 0.0544391C0.883707 0.0877515 0.946752 0.135229 0.998284 0.193923L4.01617 3.20769Z" fill="currentColor"/></svg></button>
+        </nav>
+      </div>
+      <div class="nav-tools">
+        <button class="search-btn" type="button" aria-expanded="false" aria-controls="search-panel" aria-label="Search">
+          <img src="assets/ck-nav/search-icon.svg" alt="">
+        </button>
+        <a class="contact-pill" href="#contact">Contact us</a>
+      </div>
+      <div class="mega" id="mega" hidden>
+        <div class="mega-panel" data-panel="solutions" data-align="trigger" hidden>
+          <a class="mega-row" href="#solutions"><img src="assets/ck-nav/dropdown/icon-az.svg" alt=""><span><strong>CloudKeeper AZ</strong><small>Lörem ipsum maudeffekten aplan ut.</small></span></a>
+          <a class="mega-row" href="#solutions"><img src="assets/ck-nav/dropdown/icon-ppa.svg" alt=""><span><strong>CloudKeeper PPA+</strong><small>Lörem ipsum maudeffekten aplan ut.</small></span></a>
+        </div>
+        <div class="mega-panel mega-wide" data-panel="platforms" data-align="center" hidden>
+          <div class="mega-main">
+            <p class="mega-kicker"><img src="assets/ck-nav/dropdown/icon-platform.svg" alt="">Platform Suite</p>
+            <div class="mega-grid cols-3">
+              <a href="#platforms"><strong>Overview</strong><small>Lörem ipsum maudeffekten aplan ut.</small></a>
+              <a href="#platforms"><strong>CloudKeeper Commit</strong><small>Rate Optimization</small></a>
+              <a href="#platforms"><strong>FinOps for AI</strong><em>New</em><small>AI cost optimization</small></a>
+              <div><strong class="muted">CloudKeeper Tuner</strong><small>Usage Optimization</small><span class="pills"><a href="#platforms">AWS</a><a href="#platforms">Google Cloud</a><a href="#platforms">Kubernetes Tuner</a></span></div>
+              <div><strong class="muted">CloudKeeper Lens</strong><small>Usage Optimization</small><span class="pills"><a href="#platforms">AWS</a><a href="#platforms">Google Cloud</a></span></div>
+              <a href="#platforms"><strong>CloudKeeper LensGPT</strong><small>Agentic AI FinOps Platform</small></a>
+            </div>
+          </div>
+          <aside class="mega-promo">
+            <img src="assets/ck-nav/dropdown/icon-whats-new.svg" alt="">
+            <p><strong>See </strong><span>Whats New</span><strong> with CloudKeeper Platform Suite</strong></p>
+            <a class="explore" href="#platforms">Explore Now</a>
+          </aside>
+        </div>
+        <div class="mega-panel mega-wide" data-panel="capabilities" data-align="center" hidden>
+          <div class="cap-top">
+            <div>
+              <p class="mega-kicker"><img src="assets/ck-nav/dropdown/icon-use-case.svg" alt="">By Use Case</p>
+              <div class="mega-grid cols-2">
+                <a href="#capabilities">Rate Optimization</a>
+                <a href="#capabilities">Cloud Modernization</a>
+                <a href="#capabilities">Cloud Migration</a>
+                <a href="#capabilities">Generative AI Launchpad</a>
+                <a href="#capabilities">AWS PPA+ Contract Negotiation</a>
+                <a href="#capabilities">Kubernetes Management</a>
+                <div><strong class="muted">Well-Architected Review</strong><span class="pills"><a href="#capabilities">AWS</a><a href="#capabilities">Google Cloud</a></span></div>
+                <a href="#capabilities">Cloud Unit Economics <em>New</em></a>
+                <a href="#capabilities">Cost Anomaly Detection</a>
+                <a href="#capabilities">Cloud Analytics and Reporting</a>
+              </div>
+            </div>
+            <div>
+              <p class="mega-kicker"><img src="assets/ck-nav/dropdown/icon-services.svg" alt="">By Services</p>
+              <div class="mega-grid cols-2">
+                <a href="#capabilities">Partner-Led Support</a>
+                <a href="#capabilities">DevOps Services</a>
+                <a href="#capabilities">24×7 Cloud Support</a>
+                <a href="#capabilities">Architecture Guidance</a>
+                <a href="#capabilities">FinOps Consulting &amp; Support</a>
+                <a href="#capabilities">Solution Architect as a Service</a>
+                <a href="#capabilities">AWS Foundational Technical Review</a>
+                <a href="#capabilities">Workload Rightsizing &amp; Scheduling</a>
+              </div>
+            </div>
+          </div>
+          <div class="cap-programs">
+            <p class="mega-kicker"><img src="assets/ck-nav/dropdown/icon-programs.svg" alt="">By Programs</p>
+            <div class="program-row">
+              <a href="#capabilities">ISV Accelerator</a>
+              <a href="#capabilities">Private Equity</a>
+              <a href="#capabilities">AWS Graviton</a>
+              <a href="#capabilities">AWS Migration Acceleration</a>
+            </div>
+          </div>
+        </div>
+        <div class="mega-panel mega-wide" data-panel="insights" data-align="center" hidden>
+          <div class="mega-main">
+            <div class="mega-grid cols-2 insight-grid">
+              <a href="#insights"><img src="assets/ck-nav/dropdown/icon-blog.svg" alt=""><strong>Blog</strong></a>
+              <a href="#insights"><img src="assets/ck-nav/dropdown/icon-whitepapers.svg" alt=""><strong>Whitepapers</strong></a>
+              <a href="#insights"><img src="assets/ck-nav/dropdown/icon-expert-interview.svg" alt=""><strong>Expert Interview</strong></a>
+              <a href="#insights"><img src="assets/ck-nav/dropdown/icon-podcasts.svg" alt=""><strong>Podcasts</strong></a>
+              <a href="#insights"><img src="assets/ck-nav/dropdown/icon-glossary.svg" alt=""><strong>Glossary</strong></a>
+              <a href="#insights"><img src="assets/ck-nav/dropdown/icon-reports.svg" alt=""><strong>Reports</strong></a>
+              <a href="#insights"><img src="assets/ck-nav/dropdown/icon-webinars.svg" alt=""><strong>On-demand Webinars</strong></a>
+            </div>
+          </div>
+          <aside class="mega-promo">
+            <img class="banner" src="assets/ck-nav/dropdown/insights-banner.png" alt="">
+            <a class="explore" href="#insights">Download Now</a>
+          </aside>
+        </div>
+        <div class="mega-panel" data-panel="company" data-align="trigger" hidden>
+          <div class="company-cols">
+            <a href="#company"><img src="assets/ck-nav/dropdown/icon-about.svg" alt=""><strong>About Us</strong></a>
+            <a href="#company"><img src="assets/ck-nav/dropdown/icon-newsroom.svg" alt=""><strong>Newsroom</strong></a>
+            <a href="#company"><img src="assets/ck-nav/dropdown/icon-careers.svg" alt=""><strong>Careers</strong></a>
+            <div><img src="assets/ck-nav/dropdown/icon-alliances.svg" alt=""><strong class="muted">Alliances</strong><span class="pills"><a href="#company">AWS</a><a href="#company">Google Cloud</a></span></div>
+            <a href="#company"><img src="assets/ck-nav/dropdown/icon-team.svg" alt=""><strong>Our Team</strong></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="search-panel" id="search-panel">
+      <form class="wrap" id="search-form">
+        <input type="search" name="q" placeholder="Search this article" aria-label="Search this article">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <p class="search-note wrap" id="search-note" role="status"></p>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <ol class="crumbs">
+            <li><a href="#top">Home</a></li>
+            <li><img src="assets/crumb.svg" alt=""></li>
+            <li><a href="#insights">Insights</a></li>
+            <li><img src="assets/crumb.svg" alt=""></li>
+            <li><a href="#insights">Blogs</a></li>
+            <li><img src="assets/crumb.svg" alt=""></li>
+            <li aria-current="page">Azure Reservations vs. Savings Plans</li>
+          </ol>
+          <div class="tags">
+            <p class="tag">Cloud Cost Optimization</p>
+            <p class="tag">FinOps Strategy</p>
+          </div>
+          <p class="meta-line">07 Jun, 2024 &nbsp;|&nbsp; 05 Min read</p>
+          <h1>Azure Reservations vs. Savings Plans: Select the Right Cost-Saving Option</h1>
+          <p class="byline">By: <a href="#author">Team CloudKeeper</a></p>
+          <div class="social" aria-label="Share this article">
+            <a href="mailto:?subject=Azure%20Reservations%20vs.%20Savings%20Plans" aria-label="Share by email"><img src="assets/icon-mail.svg" alt=""></a>
+            <a href="https://twitter.com/intent/tweet?text=Azure%20Reservations%20vs.%20Savings%20Plans" target="_blank" rel="noopener" aria-label="Share on X"><img src="assets/icon-x.svg" alt=""></a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.cloudkeeper.com" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><img src="assets/icon-linkedin.svg" alt=""></a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img class="illu" src="assets/hero-illustration.svg" alt="Two people reviewing a document together">
+          <img class="shadow" src="assets/hero-shadow.svg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section class="article-shell">
+      <div class="wrap">
+        <hr class="rule">
+        <div class="layout">
+          <aside class="toc">
+            <p class="toc-title">Table of Contents</p>
+            <nav aria-label="Table of contents">
+              <a href="#reservations">Understanding Azure Reservations</a>
+              <a href="#savings">Exploring Azure Savings Plans</a>
+              <a href="#differences">Key Differences and Considerations</a>
+              <a href="#discuss">Choosing the Right Option for Your Organization</a>
+              <a href="#author">Conclusion</a>
+            </nav>
+          </aside>
+
+          <article class="article">
+            <div class="ai-switch" role="group" aria-label="Summary style">
+              <button type="button" class="is-on" data-ai="1" aria-pressed="true">Option 1</button>
+              <button type="button" data-ai="2" aria-pressed="false">Option 2</button>
+            </div>
+            <div class="ai-stage" data-option="1">
+            <aside class="ai-summary" aria-label="AI blog summary">
+              <div class="ai-summary-card">
+                <header class="ai-summary-head">
+                  <span class="ai-mark" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path d="M10 1.5l1.35 4.55L16 7.4l-4.65 1.35L10 13.3 8.65 8.75 4 7.4l4.65-1.35L10 1.5Z" fill="url(#ai-spark-a)"/>
+                      <path d="M15.2 11.2l.62 2.08 2.08.62-2.08.62-.62 2.08-.62-2.08-2.08-.62 2.08-.62.62-2.08Z" fill="url(#ai-spark-a)"/>
+                      <defs>
+                        <linearGradient id="ai-spark-a" x1="4" y1="2" x2="18" y2="17" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#17A5FB"/>
+                          <stop offset="1" stop-color="#7A5CFF"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </span>
+                  <span class="ai-kicker">AI summary</span>
+                  <span class="ai-live" id="ai-live">
+                    <i class="ai-dot" aria-hidden="true"></i>
+                    <span id="ai-live-text">Reading this article</span>
+                  </span>
+                </header>
+                <div class="ai-body">
+                  <div class="ai-scan" aria-hidden="true"></div>
+                  <div class="ai-ghost" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <p class="ai-copy">Azure gives you two ways to lower cloud spend. Reservations lock a specific virtual machine at a fixed hourly capacity for one or three years, cutting the standard rate by up to 72%, and up to 80% for Windows or when paired with Azure Hybrid Benefit. You can pay upfront or monthly, which makes the bill easier to forecast.</p>
+                  <p class="ai-copy">Savings Plans, released in late 2022, commit you to a fixed hourly spend for one or three years and save up to 65% versus pay-as-you-go. That commitment can follow usage across virtual machines, Azure SQL, Cosmos DB, and other eligible services. Reservations fit steady, known workloads. Savings Plans fit usage that moves.</p>
+                </div>
+                <div class="ai-facts" aria-label="Key numbers">
+                  <p><strong>80%</strong><span>Reservations</span></p>
+                  <p><strong>65%</strong><span>Savings Plans</span></p>
+                  <p><strong>1–3 yr</strong><span>Commitment</span></p>
+                </div>
+              </div>
+            </aside>
+            <aside class="ai-brief" aria-label="AI blog summary, option 2">
+              <header class="ai-brief-head">
+                <span class="ai-mark" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="M10 1.5l1.35 4.55L16 7.4l-4.65 1.35L10 13.3 8.65 8.75 4 7.4l4.65-1.35L10 1.5Z" fill="url(#ai-spark-b)"/>
+                    <path d="M15.2 11.2l.62 2.08 2.08.62-2.08.62-.62 2.08-.62-2.08-2.08-.62 2.08-.62.62-2.08Z" fill="url(#ai-spark-b)"/>
+                    <defs>
+                      <linearGradient id="ai-spark-b" x1="4" y1="2" x2="18" y2="17" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#17A5FB"/>
+                        <stop offset="1" stop-color="#7A5CFF"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </span>
+                <span class="ai-kicker">AI summary</span>
+                <span class="ai-live" id="ai-live-2">
+                  <i class="ai-dot" aria-hidden="true"></i>
+                  <span id="ai-live-text-2">Reading this article</span>
+                </span>
+              </header>
+              <div class="ai-brief-copy">
+                <div class="ai-ghost" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <p>Reservations lock a specific virtual machine at a fixed hourly capacity for one or three years. The discount can reach 72% off the standard rate, and up to 80% for Windows or with Azure Hybrid Benefit. They suit a steady workload, and you can pay upfront or monthly so the bill stays easier to forecast.</p>
+                <p>Savings Plans, released in late 2022, commit you to a fixed hourly spend for one or three years and save up to 65% versus pay-as-you-go. That commitment can follow usage across virtual machines, Azure SQL, Cosmos DB, and other eligible services, so they fit usage that moves.</p>
+              </div>
+            </aside>
+            </div>
+            <p class="lede">In today's dynamic business landscape, <a href="https://www.cloudkeeper.com/insights/blog/comprehensive-guide-azure-cost-optimization" target="_blank" rel="noopener">optimizing cloud cost savings</a> is essential for organizations aiming to maximize their return on investment (ROI) while leveraging cloud services effectively. Azure, Microsoft's cloud platform, offers two primary cloud cost-saving options: Azure Reservations and Savings Plans. Understanding the differences between these options and selecting the right one for your organization can significantly impact your cloud expenditure and overall business performance. In this comprehensive guide, we'll delve into the nuances of Azure Reservations and Savings Plans, empowering you to make informed decisions and achieve substantial <a href="https://www.cloudkeeper.com/cloudkeeper-az" target="_blank" rel="noopener">cloud cost savings</a> without compromising on performance or flexibility.</p>
+
+            <h2 id="reservations">Understanding Azure Reservations</h2>
+            <p>An Azure reservation entails committing to utilize a specific virtual machine (VM) at a fixed capacity, measured in dollars per hour, for a duration of either one or three years, in return for discounts of up to 72% off the standard rate. Opting for Windows virtual machines can yield cloud cost savings of up to 80%.</p>
+            <p>Furthermore, by combining an Azure reservation with an Azure Hybrid Benefit plan, you can save up to 80% off the pay-as-you-go rate (standard rate). The extent of savings achievable with Azure reservations hinges on various factors, such as the region, VM type, commitment term, payment option, operating system, etc.</p>
+            <p>One of the key advantages of Azure Reservations is cost predictability. By locking in discounted rates for reserved resources, organizations can <a href="https://www.cloudkeeper.com/insights/blog/essential-guide-cloud-cost-forecasting" target="_blank" rel="noopener">better forecast their cloud expenditure</a> and allocate budgets more effectively. Additionally, Azure Reservations offers flexibility in payment options, allowing organizations to choose between upfront or monthly payments, depending on their financial preferences and cash flow requirements.</p>
+
+            <h2 id="savings">Exploring Azure Savings Plans</h2>
+            <p>To keep parity with AWS offerings and provide customers with a straightforward and flexible way to save on compute services, Azure Savings Plans were released in late 2022. With Savings Plans, Microsoft customers commit to spending a fixed hourly amount for one or three years and can save up to 65% compared to pay-as-you-go pricing.</p>
+            <p>Savings Plans maximize flexibility by allowing customers to apply their commitment across multiple services, including virtual machines, Azure SQL Database, Azure Cosmos DB, and more. These options enable businesses to achieve long-term cloud cost savings while retaining the ability to scale their usage based on fluctuating demands. Organizations commit to a specific amount of usage (measured in dollars per hour) over a one- or three-year term. In return, they receive discounted rates on their Azure bills, with savings applied automatically to all eligible usage within the commitment scope.</p>
+
+            <img class="compare" src="assets/compare.png" alt="Comparison table of Azure Reservations and Azure Savings Plan across resource specificity, payment, usage, and savings">
+
+            <h2 id="differences">Key Differences and Considerations</h2>
+            <p>When comparing Azure Reservations and Savings Plans, several key differences and considerations come into play:</p>
+            <ul>
+              <li>Resource Specificity: Azure Reservations require organizations to commit to specific resource types and configurations, while Savings Plans offer discounts on a broader range of usage, providing greater flexibility and coverage.</li>
+              <li>Payment Flexibility: Azure Reservations offer payment flexibility with options for upfront or monthly payments, whereas Savings Plans require upfront commitments but provide automatic discounts on all eligible usage.</li>
+              <li>Usage Patterns: Azure Reservations are ideal for predictable workloads with consistent usage patterns, while Savings Plans are better suited for dynamic workloads with fluctuating usage levels.</li>
+              <li>Scope of Coverage: Azure Reservations apply discounts to specific instances or resources within a predefined scope. Savings Plans provide discounts on all eligible usage within the commitment scope, offering broader coverage and potential savings.</li>
+            </ul>
+
+            <div class="banner" id="discuss">
+              <img class="blob-a" src="assets/banner-blob-a.svg" alt="">
+              <img class="blob-b" src="assets/banner-blob-b.svg" alt="">
+              <p>Let's discuss your cloud challenges and see how CloudKeeper can solve them all!</p>
+              <a class="white-btn" href="#contact">Connect with us</a>
+            </div>
+
+            <div class="author-block" id="author">
+              <h2>Meet the Author</h2>
+              <div class="author-card">
+                <img src="assets/author.png" alt="Sakshi Srivastava">
+                <h3><a href="#author">Sakshi Srivastava</a></h3>
+                <p class="role">Senior Executive</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</p>
+              </div>
+            </div>
+
+            <div class="share-block">
+              <p>Found it useful? Share It</p>
+              <div class="social">
+                <a href="mailto:?subject=Azure%20Reservations%20vs.%20Savings%20Plans" aria-label="Share by email"><img src="assets/icon-mail.svg" alt=""></a>
+                <a href="https://twitter.com/intent/tweet?text=Azure%20Reservations%20vs.%20Savings%20Plans" target="_blank" rel="noopener" aria-label="Share on X"><img src="assets/icon-x.svg" alt=""></a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.cloudkeeper.com" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><img src="assets/icon-linkedin.svg" alt=""></a>
+              </div>
+            </div>
+
+            <form class="comment" id="comment-form">
+              <h2 id="comments">Leave a Comment</h2>
+              <label class="field">
+                <span>Your Comment</span>
+                <textarea name="comment" required></textarea>
+              </label>
+              <div class="pair">
+                <label class="field">
+                  <span>Name</span>
+                  <input name="name" type="text" required>
+                </label>
+                <label class="field">
+                  <span>Email ID</span>
+                  <input name="email" type="email" required>
+                </label>
+              </div>
+              <button class="btn" type="submit">Submit</button>
+              <p class="form-note" role="status"></p>
+            </form>
+          </article>
+
+          <aside class="side">
+            <form class="subscribe" id="subscribe-form">
+              <img class="deco" src="assets/subscribe-deco.svg" alt="">
+              <h2>Be the first to know the latest FinOps insights and news!</h2>
+              <input type="email" name="email" placeholder="Email ID" aria-label="Email ID" required>
+              <button class="btn" type="submit">Subscribe Now</button>
+              <p class="form-note" role="status"></p>
+            </form>
+            <div class="also">
+              <h2>You may also like</h2>
+              <div class="paper">
+                <img class="cover" src="assets/wp-cover.png" alt="The AWS Fitness Plan: 30 Days to a Stronger, Leaner Cloud">
+                <div class="paper-logo" aria-hidden="true">
+                  <img class="word" src="assets/wp-logo-word.svg" alt="">
+                  <img class="mark" src="assets/wp-logo-mark.svg" alt="">
+                </div>
+              </div>
+              <p>99% of companies saved up to 15% monthly with this plan &amp; achieved peak performance.</p>
+              <a class="btn" href="#contact">Download whitepaper</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="related" id="insights">
+      <div class="wrap">
+        <h2>Related Resources</h2>
+        <div class="cards">
+          <a class="resource" href="#top">
+            <h3>A Guide to Choosing the Right Cloud Pricing Model</h3>
+            <div class="body">
+              <p>Learn how partnering with the right AWS EDP partner can simplify the complexities of AWS EDP, helping you secure great benefits at lower commitments &amp; cost.</p>
+              <footer><span>By Team CloudKeeper</span><time datetime="2024-06-07">07 Jun, 2024</time></footer>
+            </div>
+          </a>
+          <a class="resource" href="#top">
+            <h3>A Guide to Choosing the Right Cloud Pricing Model</h3>
+            <div class="body">
+              <p>Learn how partnering with the right AWS EDP partner can simplify the complexities of AWS EDP, helping you secure great benefits at lower commitments &amp; cost.</p>
+              <footer><span>By Team CloudKeeper</span><time datetime="2024-06-07">07 Jun, 2024</time></footer>
+            </div>
+          </a>
+          <a class="resource" href="#top">
+            <h3>A Guide to Choosing the Right Cloud Pricing Model</h3>
+            <div class="body">
+              <p>Learn how partnering with the right AWS EDP partner can simplify the complexities of AWS EDP, helping you secure great benefits at lower commitments &amp; cost.</p>
+              <footer><span>By Team CloudKeeper</span><time datetime="2024-06-07">07 Jun, 2024</time></footer>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="advisors" id="contact">
+      <img class="bg" src="assets/cta-bg.png" alt="">
+      <div class="wrap">
+        <h2>Speak with our advisors to learn how you can take control of your Cloud Cost</h2>
+        <a class="ghost" href="#comment-form">Contact Us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="badges">
+      <div class="wrap badge-row">
+        <img src="assets/badge-gptw.png" alt="Great Place to Work certified" width="62" height="106">
+        <div class="g2">
+          <img src="assets/g2.svg" alt="G2">
+          <div class="stars">
+            <img src="assets/star.svg" alt="">
+            <img src="assets/star.svg" alt="">
+            <img src="assets/star-half.svg" alt="">
+            <img src="assets/star.svg" alt="">
+            <img src="assets/star-empty.svg" alt="">
+          </div>
+          <p>4.7 from 250 reviews</p>
+        </div>
+        <div class="gartner">
+          <img class="word" src="assets/badge-gartner.png" alt="Gartner Peer Insights">
+          <div class="stars">
+            <img src="assets/gartner-s1.svg" alt="">
+            <img src="assets/gartner-s2.svg" alt="">
+            <img src="assets/gartner-s3.svg" alt="">
+            <img src="assets/gartner-s4.svg" alt="">
+            <img src="assets/gartner-s5.svg" alt="">
+            <img src="assets/gartner-s6.svg" alt="">
+          </div>
+        </div>
+        <img class="aws-badge" src="assets/aws-partner.png" alt="AWS Partner">
+        <img src="assets/badge-gcp.png" alt="Google Cloud Partner" width="202" height="49">
+        <img src="assets/badge-aicpa.png" alt="AICPA SOC 2" width="75" height="75">
+        <img src="assets/badge-iso.png" alt="ISO 27001" width="75" height="75">
+        <img src="assets/badge-iso2.png" alt="ISO 27001 certified" width="76" height="75">
+      </div>
+    </div>
+
+    <div class="wrap foot-links" id="company">
+      <div class="link-grid">
+        <div class="stack">
+          <div id="solutions">
+            <h3>Solutions</h3>
+            <ul>
+              <li><a href="https://www.cloudkeeper.com/cloudkeeper-az" target="_blank" rel="noopener">CloudKeeper AZ</a></li>
+              <li><a href="#solutions">CloudKeeper EDP+</a></li>
+            </ul>
+          </div>
+          <div id="platforms">
+            <h3><a href="#platforms">Platform suite</a></h3>
+            <ul>
+              <li><a href="#platforms">CloudKeeper Commit</a></li>
+              <li><a href="#platforms">CloudKeeper Tuner</a></li>
+              <li><a href="#platforms">CloudKeeper Lens</a></li>
+              <li><a href="#platforms">CloudKeeper Lens - AWS</a></li>
+              <li><a href="#platforms">CloudKeeper Lens - GCP</a></li>
+              <li><a href="#platforms">CloudKeeper LensGPT</a></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3>Industries</h3>
+          <ul>
+            <li><a href="#company">SaaS &amp; ISVs</a></li>
+            <li><a href="#company">Retail &amp; E-commerce</a></li>
+            <li><a href="#company">FinTech</a></li>
+            <li><a href="#company">Healthcare</a></li>
+            <li><a href="#company">Education</a></li>
+            <li><a href="#company">Media &amp; Entertainment</a></li>
+          </ul>
+        </div>
+        <div id="capabilities">
+          <h3>Capabilities</h3>
+          <ul>
+            <li><a href="#capabilities">AWS EDP Contract Negotiation</a></li>
+            <li><a href="#capabilities">FinOps consulting &amp; support</a></li>
+            <li><a href="#capabilities">Well-Architected Reviews - AWS</a></li>
+            <li><a href="#capabilities">Well-Architected Reviews - GCP</a></li>
+            <li><a href="#capabilities">Cloud Migration Planning &amp;<br>Implementation</a></li>
+            <li><a href="#capabilities">Cloud Modernization Strategies</a></li>
+            <li><a href="#capabilities">Generative AI Launchpad</a></li>
+            <li><a href="#capabilities">24*7 Personalized Cloud<br>Support</a></li>
+            <li><a href="#capabilities">Partner-Led Support</a></li>
+            <li><a href="#capabilities">DevOps</a></li>
+            <li><a href="#capabilities">Architecture Guidance &amp;<br>Cost Optimization</a></li>
+            <li><a href="#capabilities">LLM Pricing Comparison</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Programs</h3>
+          <ul>
+            <li><a href="#company">ISV Accelerator Program</a></li>
+            <li><a href="#company">Private Equity</a></li>
+            <li><a href="#company">AWS Migration<br>Acceleration Program</a></li>
+            <li><a href="#company">AWS Graviton</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Insights</h3>
+          <ul>
+            <li><a href="#insights">Blog</a></li>
+            <li><a href="#insights">WhitePapers</a></li>
+            <li><a href="#insights">Podcasts</a></li>
+            <li><a href="#insights">On-Demand<br>Webinars</a></li>
+            <li><a href="#insights">Expert Interview</a></li>
+            <li><a href="#insights">Glossary</a></li>
+          </ul>
+        </div>
+        <div id="stories">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="#top">Why CloudKeeper?</a></li>
+            <li><a href="#company">About Us</a></li>
+            <li><a href="#company">Our Team</a></li>
+            <li><a href="#company">Careers</a></li>
+            <li><a href="#company">Newsroom</a></li>
+            <li><a href="#company">Alliances - AWS</a></li>
+            <li><a href="#company">Alliances - Google Cloud</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="newsletter" id="pricing">
+      <div class="wrap">
+        <form class="news-band" id="footer-subscribe">
+          <img class="b1" src="assets/news-blob-a.svg" alt="">
+          <img class="b2" src="assets/news-blob-b.svg" alt="">
+          <img class="b3" src="assets/news-blob-c.svg" alt="">
+          <img class="b4" src="assets/news-blob-d.svg" alt="">
+          <h2>Be the first to know the latest FinOps insights and news!</h2>
+          <span class="news-split" aria-hidden="true"></span>
+          <div class="news-form">
+            <input type="email" name="email" placeholder="Email ID*" aria-label="Email ID" required>
+            <button class="btn" type="submit">Subscribe Now</button>
+          </div>
+        </form>
+        <p class="form-note" id="footer-note" role="status"></p>
+      </div>
+    </div>
+
+    <div class="subfoot">
+      <div class="wrap">
+        <div class="follow">
+          <p>Follow Us</p>
+          <div class="social">
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/social-in.svg" alt=""></a>
+            <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><img src="assets/social-x.svg" alt=""></a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><img src="assets/social-yt.svg" alt=""></a>
+            <a href="https://medium.com" target="_blank" rel="noopener" aria-label="Medium"><img src="assets/social-medium.svg" alt=""></a>
+          </div>
+        </div>
+        <div class="legal">
+          <a href="#company">Privacy Policy</a>
+          <a href="#company">Responsible Disclosure</a>
+        </div>
+        <div class="footer-brand">
+          <a class="footer-logo" href="#top" aria-label="CloudKeeper">
+            <img class="word" src="assets/footer-logo.svg" alt="">
+            <img class="mark" src="assets/footer-mark.svg" alt="">
+          </a>
+          <p class="copyline"><img src="assets/copyright.svg" alt="Copyright"> <span>2026</span></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="main.js?v=ai16"></script>
+</body>
+</html>
