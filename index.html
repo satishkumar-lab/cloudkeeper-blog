@@ -9,24 +9,70 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=metropolis@300,400,500,600,700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Inter:wght@400&family=Roboto+Condensed:ital,wght@0,300;0,400;1,300;1,400&display=swap">
-  <link rel="stylesheet" href="styles.css?v=ai17">
+  <link rel="stylesheet" href="styles.css?v=strip1">
 </head>
 <body>
   <header class="site-header" id="site-header">
     <div class="promo" id="promo">
-      <div class="promo-details">
-        <div class="promo-live">
-          <img src="assets/ck-nav/mission-logo.svg" alt="Mission Possible">
-          <p>is Live</p>
-          <span class="live-dot" aria-hidden="true"></span>
-        </div>
-        <p class="promo-copy">Find your cloud savings in <strong>under 5 minutes</strong></p>
+      <div class="promo-slide is-on" data-i="0">
+        <span class="promo-tag">Networking Event</span>
+        <p class="promo-line">
+          <a href="https://hubs.ly/Q04h4kYN0" target="_blank" rel="noopener">AWS EDP Connect</a>: A Technical Deep Dive
+        </p>
+        <span class="promo-meta">
+          <span class="promo-when">
+            <img src="assets/promo/calendar.svg" alt="" width="16" height="16">
+            June 10<sup>th</sup>, 06:30 PM
+          </span>
+          <span class="promo-where">
+            <img src="assets/promo/location.svg" alt="" width="28" height="28">
+            Mumbai
+          </span>
+        </span>
         <span class="promo-rule" aria-hidden="true"></span>
-        <p class="promo-reward"><span aria-hidden="true">🎁 </span>Get a <strong>$100</strong> reward on signup</p>
         <a class="promo-cta" href="https://hubs.ly/Q04h4kYN0" target="_blank" rel="noopener">
-          Launch the Mission
-          <img src="assets/ck-nav/launch-arrow.svg" alt="">
+          Register Now
+          <img src="assets/promo/arrow.svg" alt="" width="16" height="16">
         </a>
+      </div>
+      <div class="promo-slide" data-i="1">
+        <p class="promo-line">Better <span class="ppa">AWS PPA</span> Deals Start With Better Negotiations, More Savings &amp; Flexibility.</p>
+        <a class="promo-cta" href="https://hubs.ly/Q04h4kYN0" target="_blank" rel="noopener">
+          Talk to a PPA Expert
+          <img src="assets/promo/arrow.svg" alt="" width="16" height="16">
+        </a>
+      </div>
+      <div class="promo-slide promo-slide-fin" data-i="2">
+        <p class="promo-line"><strong>Full-Stack</strong> <span class="fin-mark">FinOps<i>for</i>AI</span></p>
+        <span class="promo-rule" aria-hidden="true"></span>
+        <p class="promo-line">Optimize AI/LLM spend across models, workloads &amp; cloud</p>
+        <a class="promo-cta promo-cta-fill" href="https://hubs.ly/Q04h4kYN0" target="_blank" rel="noopener">
+          Get a 30 day Free Trial
+          <img src="assets/promo/arrow.svg" alt="" width="16" height="16">
+        </a>
+      </div>
+      <div class="promo-dots" aria-hidden="true">
+        <span class="promo-dot is-active">
+          <i class="promo-dot-core"></i>
+          <svg class="promo-ring" viewBox="0 0 20 20">
+            <circle class="track" cx="10" cy="10" r="7"></circle>
+            <circle class="arc" cx="10" cy="10" r="7"></circle>
+          </svg>
+        </span>
+        <span class="promo-dot">
+          <i class="promo-dot-core"></i>
+          <svg class="promo-ring" viewBox="0 0 20 20">
+            <circle class="track" cx="10" cy="10" r="7"></circle>
+            <circle class="arc" cx="10" cy="10" r="7"></circle>
+          </svg>
+        </span>
+        <span class="promo-dot">
+          <i class="promo-dot-core"></i>
+          <svg class="promo-ring" viewBox="0 0 20 20">
+            <circle class="track" cx="10" cy="10" r="7"></circle>
+            <circle class="arc" cx="10" cy="10" r="7"></circle>
+          </svg>
+        </span>
       </div>
       <button class="promo-close" type="button" aria-label="Dismiss announcement"></button>
     </div>
@@ -563,6 +609,6 @@
       </div>
     </div>
   </footer>
-  <script src="main.js?v=ai16"></script>
+  <script src="main.js?v=strip1"></script>
 </body>
 </html>

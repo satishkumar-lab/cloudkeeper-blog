@@ -10,6 +10,35 @@ document.querySelector(".promo-close").addEventListener("click", () => {
   promo.hidden = true;
   syncHeader();
 });
+
+const promoSlides = [...promo.querySelectorAll(".promo-slide")];
+const promoDots = [...promo.querySelectorAll(".promo-dot")];
+let promoIndex = 0;
+
+function showPromo(index) {
+  promoIndex = index;
+  promoSlides.forEach((slide, i) => {
+    slide.classList.toggle("is-on", i === index);
+    slide.setAttribute("aria-hidden", String(i !== index));
+  });
+  promoDots.forEach((dot, i) => {
+    const arc = dot.querySelector(".arc");
+    arc.classList.remove("is-run");
+    dot.classList.toggle("is-active", i === index);
+  });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const arc = promoDots[index].querySelector(".arc");
+  void arc.getBoundingClientRect();
+  arc.classList.add("is-run");
+}
+
+promo.addEventListener("animationend", (event) => {
+  if (!event.target.classList.contains("arc")) return;
+  if (promo.hidden) return;
+  showPromo((promoIndex + 1) % promoSlides.length);
+});
+
+if (promoSlides.length) showPromo(0);
 syncHeader();
 window.addEventListener("resize", syncHeader);
 
