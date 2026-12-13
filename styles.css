@@ -235,7 +235,7 @@ button { cursor: pointer; }
   transform-origin: 10px 10px;
 }
 .promo-dot.is-active .arc.is-run {
-  animation: ring-fill 5s linear forwards;
+  animation: ring-fill 8s linear forwards;
 }
 @keyframes ring-fill {
   to { stroke-dashoffset: 0; }
