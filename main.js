@@ -16,10 +16,14 @@ const promoDots = [...promo.querySelectorAll(".promo-dot")];
 let promoIndex = 0;
 
 function showPromo(index) {
+  const previous = promoIndex;
   promoIndex = index;
+  promo.dataset.theme = String(index);
   promoSlides.forEach((slide, i) => {
-    slide.classList.toggle("is-on", i === index);
-    slide.setAttribute("aria-hidden", String(i !== index));
+    const active = i === index;
+    slide.classList.toggle("is-on", active);
+    slide.classList.toggle("is-out", i === previous && !active);
+    slide.setAttribute("aria-hidden", String(!active));
   });
   promoDots.forEach((dot, i) => {
     const arc = dot.querySelector(".arc");
@@ -44,10 +48,20 @@ window.addEventListener("resize", syncHeader);
 
 const cluster = document.getElementById("nav-cluster");
 const menuToggle = document.querySelector(".menu-toggle");
-menuToggle.addEventListener("click", () => {
-  const open = cluster.classList.toggle("is-open");
+const mobileNav = window.matchMedia("(max-width: 1180px)");
+
+function setDrawer(open) {
+  cluster.classList.toggle("is-open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  document.body.classList.toggle("nav-open", open);
   if (!open) closeMenus();
+}
+
+menuToggle.addEventListener("click", () => {
+  const open = !cluster.classList.contains("is-open");
+  if (open) document.getElementById("search-panel").classList.remove("is-open");
+  setDrawer(open);
 });
 
 const mega = document.getElementById("mega");
@@ -65,12 +79,22 @@ function closeMenus() {
   mega.hidden = true;
 }
 
+function dockPanels() {
+  panels.forEach((panel) => {
+    panel.style.left = "";
+    panel.style.transform = "";
+    if (mobileNav.matches) {
+      const btn = document.querySelector(`[data-menu="${panel.dataset.panel}"]`);
+      btn.after(panel);
+    } else {
+      mega.append(panel);
+    }
+  });
+  if (!mobileNav.matches) setDrawer(false);
+}
+
 function placePanel(btn, panel) {
-  if (window.matchMedia("(max-width: 1180px)").matches) {
-    panel.style.left = "0";
-    panel.style.transform = "none";
-    return;
-  }
+  if (mobileNav.matches) return;
   if (panel.dataset.align === "trigger") {
     const navRect = nav.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
@@ -92,19 +116,31 @@ triggers.forEach((btn) => {
     const panel = document.querySelector(`[data-panel="${btn.dataset.menu}"]`);
     btn.classList.add("is-open");
     btn.setAttribute("aria-expanded", "true");
-    mega.hidden = false;
     panel.hidden = false;
-    placePanel(btn, panel);
+    if (mobileNav.matches) {
+      mega.hidden = true;
+    } else {
+      mega.hidden = false;
+      placePanel(btn, panel);
+    }
   });
 });
 
 document.addEventListener("click", (event) => {
-  if (event.target.closest("[data-menu]") || event.target.closest(".mega")) return;
+  if (event.target.closest("[data-menu]") || event.target.closest(".mega") || event.target.closest("#nav-cluster")) return;
   closeMenus();
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMenus();
+  if (event.key !== "Escape") return;
+  closeMenus();
+  if (cluster.classList.contains("is-open")) setDrawer(false);
 });
+cluster.addEventListener("click", (event) => {
+  if (!mobileNav.matches || !event.target.closest("a")) return;
+  setDrawer(false);
+});
+mobileNav.addEventListener("change", dockPanels);
+dockPanels();
 mega.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeMenus();
 });
@@ -116,7 +152,10 @@ const searchNote = document.getElementById("search-note");
 searchBtn.addEventListener("click", () => {
   const open = searchPanel.classList.toggle("is-open");
   searchBtn.setAttribute("aria-expanded", String(open));
-  if (open) searchForm.elements.q.focus();
+  if (open) {
+    setDrawer(false);
+    searchForm.elements.q.focus();
+  }
 });
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();

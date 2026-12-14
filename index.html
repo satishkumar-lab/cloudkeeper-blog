@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=metropolis@300,400,500,600,700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Inter:wght@400&family=Roboto+Condensed:ital,wght@0,300;0,400;1,300;1,400&display=swap">
-  <link rel="stylesheet" href="styles.css?v=strip2">
+  <link rel="stylesheet" href="styles.css?v=strip6">
 </head>
 <body>
   <header class="site-header" id="site-header">
-    <div class="promo" id="promo">
+    <div class="promo" id="promo" data-theme="0">
       <div class="promo-slide is-on" data-i="0">
         <span class="promo-tag">Networking Event</span>
         <p class="promo-line">
@@ -80,7 +80,9 @@
       <a class="brand" href="#top" aria-label="CloudKeeper home">
         <img src="assets/ck-nav/ck-logo-desktop.svg" alt="CloudKeeper" width="185" height="40">
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-cluster">Menu</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-cluster" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
       <div class="nav-cluster" id="nav-cluster">
         <nav class="menu" id="primary-menu" aria-label="Primary">
           <a href="#top">Why Us?</a>
@@ -92,6 +94,7 @@
           <a href="#pricing">Pricing</a>
           <button type="button" data-menu="company" aria-expanded="false" aria-haspopup="true">Company <svg class="chev" viewBox="0 0 8 4.57924" aria-hidden="true"><path d="M4.01617 3.20769L7.02994 0.189808C7.08265 0.136781 7.14533 0.0946995 7.21437 0.0659842C7.2834 0.0372688 7.35744 0.0224859 7.43221 0.0224859C7.50698 0.0224859 7.58101 0.0372688 7.65005 0.0659842C7.71908 0.0946995 7.78176 0.136781 7.83448 0.189808C7.94053 0.297247 8 0.442139 8 0.593107C8 0.744074 7.94053 0.888965 7.83448 0.996405L4.42015 4.41347C4.31651 4.51672 4.17705 4.57605 4.03078 4.57911C3.88452 4.58218 3.7427 4.52875 3.63482 4.42993L0.196487 1.00052C0.137486 0.949341 0.089634 0.88658 0.0559004 0.816134C0.0221669 0.745689 0.00327181 0.669062 0.00038851 0.591009C-0.00249479 0.512956 0.0106951 0.435144 0.0391392 0.362401C0.0675833 0.289659 0.110675 0.223538 0.165739 0.168144C0.220803 0.11275 0.286665 0.0692654 0.359236 0.0403876C0.431808 0.0115097 0.50954 -0.00214422 0.587608 0.000273048C0.665677 0.00269032 0.742416 0.0211268 0.813061 0.0544391C0.883707 0.0877515 0.946752 0.135229 0.998284 0.193923L4.01617 3.20769Z" fill="currentColor"/></svg></button>
         </nav>
+        <a class="drawer-contact" href="#contact">Contact us</a>
       </div>
       <div class="nav-tools">
         <button class="search-btn" type="button" aria-expanded="false" aria-controls="search-panel" aria-label="Search">
@@ -609,6 +612,6 @@
       </div>
     </div>
   </footer>
-  <script src="main.js?v=strip2"></script>
+  <script src="main.js?v=strip5"></script>
 </body>
 </html>
