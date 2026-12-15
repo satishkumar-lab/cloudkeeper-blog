@@ -26,9 +26,12 @@ function showPromo(index) {
     slide.setAttribute("aria-hidden", String(!active));
   });
   promoDots.forEach((dot, i) => {
+    const active = i === index;
     const arc = dot.querySelector(".arc");
     arc.classList.remove("is-run");
-    dot.classList.toggle("is-active", i === index);
+    dot.classList.toggle("is-active", active);
+    if (active) dot.setAttribute("aria-current", "true");
+    else dot.removeAttribute("aria-current");
   });
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const arc = promoDots[index].querySelector(".arc");
@@ -40,6 +43,13 @@ promo.addEventListener("animationend", (event) => {
   if (!event.target.classList.contains("arc")) return;
   if (promo.hidden) return;
   showPromo((promoIndex + 1) % promoSlides.length);
+});
+
+promoDots.forEach((dot, i) => {
+  dot.addEventListener("click", () => {
+    if (i === promoIndex) return;
+    showPromo(i);
+  });
 });
 
 if (promoSlides.length) showPromo(0);
